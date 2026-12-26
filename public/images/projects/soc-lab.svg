@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="50%" stop-color="#1b1b1b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="acc2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B63E96"/>
+      <stop offset="100%" stop-color="#58E6D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <g stroke="#B63E96" stroke-opacity="0.1" stroke-width="1">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500"/>
+  </g>
+  <rect x="40" y="36" width="720" height="428" rx="18" fill="#111827" fill-opacity="0.88" stroke="url(#acc2)" stroke-width="2"/>
+  <text x="72" y="88" fill="#58E6D9" font-family="ui-monospace, monospace" font-size="16" font-weight="700">ENTERPRISE INFRASTRUCTURE &amp; SOC LAB</text>
+  <text x="72" y="114" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="14">3-Zone Segmented Topology • FortiGate NGFW • Active Directory • Zabbix • IPSec VPN</text>
+
+  <!-- 3 zones -->
+  <rect x="72" y="150" width="188" height="162" rx="12" fill="#0f172a" stroke="#58E6D9" stroke-width="1.5"/>
+  <text x="166" y="182" text-anchor="middle" fill="#58E6D9" font-family="ui-monospace, monospace" font-size="14" font-weight="700">ZONE: WAN</text>
+  <text x="166" y="214" text-anchor="middle" fill="#f5f5f5" font-family="system-ui, sans-serif" font-size="13">FortiClient IPSec VPN</text>
+  <text x="166" y="238" text-anchor="middle" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="11">Anti-DoS / Flood Limit</text>
+  <text x="166" y="260" text-anchor="middle" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="11">WAF / IPS Inspection</text>
+  <text x="166" y="282" text-anchor="middle" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="11">URL Web Filtering</text>
+
+  <rect x="306" y="150" width="188" height="162" rx="12" fill="#1f2937" stroke="#B63E96" stroke-width="2"/>
+  <text x="400" y="182" text-anchor="middle" fill="#B63E96" font-family="ui-monospace, monospace" font-size="14" font-weight="700">ZONE: DMZ</text>
+  <text x="400" y="214" text-anchor="middle" fill="#f5f5f5" font-family="system-ui, sans-serif" font-size="13">FortiGate NGFW Core</text>
+  <text x="400" y="238" text-anchor="middle" fill="#d1d5db" font-family="ui-monospace, monospace" font-size="11">Inter-Zone Policies</text>
+  <text x="400" y="260" text-anchor="middle" fill="#d1d5db" font-family="ui-monospace, monospace" font-size="11">NAT / VIP / VLANs</text>
+  <text x="400" y="282" text-anchor="middle" fill="#d1d5db" font-family="ui-monospace, monospace" font-size="11">Antivirus &amp; Audits</text>
+
+  <rect x="540" y="150" width="188" height="162" rx="12" fill="#0f172a" stroke="#58E6D9" stroke-width="1.5"/>
+  <text x="634" y="182" text-anchor="middle" fill="#58E6D9" font-family="ui-monospace, monospace" font-size="14" font-weight="700">ZONE: LAN</text>
+  <text x="634" y="214" text-anchor="middle" fill="#f5f5f5" font-family="system-ui, sans-serif" font-size="13">AD / LDAP Server 2016</text>
+  <text x="634" y="238" text-anchor="middle" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="11">Captive Portal Auth</text>
+  <text x="634" y="260" text-anchor="middle" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="11">QoS Traffic Shaping</text>
+  <text x="634" y="282" text-anchor="middle" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="11">Windows &amp; Linux Hosts</text>
+
+  <g stroke="#58E6D9" stroke-width="2">
+    <line x1="260" y1="231" x2="306" y2="231"/>
+    <line x1="494" y1="231" x2="540" y2="231"/>
+  </g>
+
+  <!-- Monitoring bar -->
+  <rect x="72" y="346" width="656" height="80" rx="12" fill="#0f172a" stroke="#58E6D9" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="100" y="380" fill="#58E6D9" font-family="ui-monospace, monospace" font-size="14" font-weight="700">ZABBIX MONITORING (UBUNTU)</text>
+  <text x="100" y="406" fill="#d1d5db" font-family="system-ui, sans-serif" font-size="13">Real-time Windows/Linux agents • System &amp; network health telemetry • Automated SMTP alerts • Intrusion simulations</text>
+</svg>
