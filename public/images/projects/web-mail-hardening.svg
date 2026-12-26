@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1b1b1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg3)"/>
+  <g stroke="#58E6D9" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500"/>
+  </g>
+  <rect x="44" y="44" width="712" height="412" rx="18" fill="#111827" stroke="#58E6D9" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="76" y="102" fill="#58E6D9" font-family="ui-monospace, monospace" font-size="16" font-weight="700">ENSA FES // INFRASTRUCTURE HARDENING</text>
+  <text x="76" y="132" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="15">Web &amp; Mail Services Deployment, Filtering &amp; Security Controls</text>
+
+  <rect x="76" y="182" width="296" height="196" rx="14" fill="#1f2937" stroke="#58E6D9" stroke-width="1.5"/>
+  <text x="224" y="232" text-anchor="middle" fill="#f5f5f5" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Web Servers</text>
+  <text x="224" y="268" text-anchor="middle" fill="#58E6D9" font-family="ui-monospace, monospace" font-size="15">HTTP / HTTPS</text>
+  <text x="224" y="302" text-anchor="middle" fill="#d1d5db" font-family="system-ui, sans-serif" font-size="13">TLS Hardening • Access Control</text>
+  <text x="224" y="330" text-anchor="middle" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="12">Security Headers &amp; Rules</text>
+
+  <rect x="428" y="182" width="296" height="196" rx="14" fill="#1f2937" stroke="#B63E96" stroke-width="1.5"/>
+  <text x="576" y="232" text-anchor="middle" fill="#f5f5f5" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Mail &amp; DNS</text>
+  <text x="576" y="268" text-anchor="middle" fill="#B63E96" font-family="ui-monospace, monospace" font-size="15">SMTP / IMAP / DNS</text>
+  <text x="576" y="302" text-anchor="middle" fill="#d1d5db" font-family="system-ui, sans-serif" font-size="13">Filtering • Relay Protection</text>
+  <text x="576" y="330" text-anchor="middle" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="12">Service Hardening &amp; Logs</text>
+</svg>
