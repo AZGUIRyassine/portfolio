@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import { useInView, useMotionValue, useSpring } from "framer-motion";
@@ -34,6 +34,8 @@ const AnimatedNumbers = ({ value }) => {
 };
 
 const About = () => {
+  const [showEssay, setShowEssay] = useState(false);
+
   return (
     <>
       <Head>
@@ -55,14 +57,11 @@ const About = () => {
               <h2 className="mb-4 text-lg font-bold uppercase text-dark/75 dark:text-light/75">
                 Biography
               </h2>
-              {siteConfig.about.biography.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className={`font-medium ${index === 1 ? "my-4" : ""}`}
-                >
-                  {paragraph}
-                </p>
-              ))}
+              <div className="space-y-4 font-medium">
+                {siteConfig.about.biography.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
             </div>
 
             <div className="col-span-3 relative h-max rounded-2xl border-2 border-solid border-dark bg-light p-8 dark:bg-dark dark:border-light xl:col-span-4 md:order-1 md:col-span-8">
@@ -95,6 +94,32 @@ const About = () => {
               ))}
             </div>
           </div>
+
+          <section className="mb-16 w-full rounded-2xl border-2 border-solid border-dark bg-light p-8 dark:bg-dark dark:border-light md:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <h2 className="text-3xl font-bold text-primary dark:text-primaryDark sm:text-2xl">
+                {siteConfig.about.essayTitle}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowEssay((prev) => !prev)}
+                className="px-4 py-2 text-sm font-semibold rounded-lg bg-dark text-light dark:bg-light dark:text-dark hover:opacity-90 transition"
+              >
+                {showEssay ? "Hide Full Essay" : "Read Full Essay"}
+              </button>
+            </div>
+            {showEssay ? (
+              <div className="space-y-4 text-base font-medium leading-relaxed">
+                {siteConfig.about.essay.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-dark/75 dark:text-light/75">
+                {siteConfig.about.essayTeaser}
+              </p>
+            )}
+          </section>
 
           <Skills />
           <Experience />

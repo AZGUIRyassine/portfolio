@@ -10,12 +10,29 @@ import { siteConfig } from "@/data/portfolio";
 
 const FramerImage = motion(Image);
 
-const FeaturedProject = ({ type, title, summary, tags, img, github }) => {
+const primaryBtn =
+  "rounded-lg bg-dark text-light p-2 px-6 text-base font-semibold dark:bg-light dark:text-dark hover:opacity-90 transition sm:px-4 sm:text-sm";
+const outlineBtn =
+  "rounded-lg border-2 border-solid border-dark text-dark p-2 px-6 text-base font-semibold hover:bg-dark hover:text-light transition dark:border-light dark:text-light dark:hover:bg-light dark:hover:text-dark sm:px-4 sm:text-sm";
+
+const FeaturedProject = ({
+  type,
+  title,
+  summary,
+  tags,
+  img,
+  github,
+  link,
+  linkLabel,
+  report,
+  reportLabel,
+}) => {
+  const liveHref = link || github;
   return (
     <article className="w-full flex items-center justify-between relative rounded-br-2xl rounded-3xl border border-solid border-dark bg-light shadow-2xl p-12 dark:bg-dark dark:border-light lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4">
       <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2.5rem] bg-dark dark:bg-light rounded-br-3xl xs:-right-2 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]" />
       <a
-        href={github}
+        href={liveHref}
         target="_blank"
         rel="noopener noreferrer"
         className="w-1/2 cursor-pointer overflow-hidden rounded-lg lg:w-full"
@@ -55,23 +72,35 @@ const FeaturedProject = ({ type, title, summary, tags, img, github }) => {
             ))}
           </div>
         ) : null}
-        <div className="mt-2 flex items-center gap-4">
+        <div className="mt-2 flex items-center flex-wrap gap-4">
+          {github ? (
+            <a
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10"
+              aria-label={`GitHub for ${title}`}
+            >
+              <GithubIcon />
+            </a>
+          ) : null}
+          {report ? (
+            <a
+              href={report}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={primaryBtn}
+            >
+              {reportLabel || "Read Report (PDF)"}
+            </a>
+          ) : null}
           <a
-            href={github}
+            href={liveHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10"
-            aria-label={`GitHub profile for ${title}`}
+            className={report ? outlineBtn : primaryBtn}
           >
-            <GithubIcon />
-          </a>
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-dark text-light p-2 px-6 text-base font-semibold dark:bg-light dark:text-dark hover:opacity-90 transition sm:px-4 sm:text-sm"
-          >
-            View on GitHub
+            {linkLabel || (link ? "Visit Project" : "View on GitHub")}
           </a>
         </div>
       </div>
@@ -79,12 +108,24 @@ const FeaturedProject = ({ type, title, summary, tags, img, github }) => {
   );
 };
 
-const Project = ({ title, type, summary, tags, img, github }) => {
+const Project = ({
+  title,
+  type,
+  summary,
+  tags,
+  img,
+  github,
+  link,
+  linkLabel,
+  report,
+  reportLabel,
+}) => {
+  const liveHref = link || github;
   return (
     <article className="w-full flex flex-col items-center justify-center rounded-2xl border border-solid border-dark bg-light p-6 relative dark:bg-dark dark:border-light xs:p-4">
       <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2rem] bg-dark rounded-br-3xl dark:bg-light md:-right-2 md:w-[101%] xs:h-[102%] xs:rounded-[1.5rem]" />
       <a
-        href={github}
+        href={liveHref}
         target="_blank"
         rel="noopener noreferrer"
         className="w-full cursor-pointer overflow-hidden rounded-lg"
@@ -126,24 +167,38 @@ const Project = ({ title, type, summary, tags, img, github }) => {
           </div>
         ) : null}
 
-        <div className="w-full mt-2 flex items-center justify-between">
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-base font-semibold underline md:text-sm"
-          >
-            GitHub Profile
-          </a>
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-8 md:w-6"
-            aria-label={`GitHub profile for ${title}`}
-          >
-            <GithubIcon />
-          </a>
+        <div className="w-full mt-2 flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center flex-wrap gap-4">
+            <a
+              href={liveHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-base font-semibold underline md:text-sm"
+            >
+              {linkLabel || (link ? "Visit Project" : "GitHub Profile")}
+            </a>
+            {report ? (
+              <a
+                href={report}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-base font-semibold underline md:text-sm"
+              >
+                {reportLabel || "Read Report (PDF)"}
+              </a>
+            ) : null}
+          </div>
+          {github ? (
+            <a
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-8 md:w-6"
+              aria-label={`GitHub for ${title}`}
+            >
+              <GithubIcon />
+            </a>
+          ) : null}
         </div>
       </div>
     </article>
@@ -157,7 +212,7 @@ const Projects = () => {
         <title>{`${siteConfig.brandName} | Projects`}</title>
         <meta
           name="description"
-          content={`Cybersecurity, networking, and ML projects by ${siteConfig.brandName}`}
+          content={`FTTH, cybersecurity, networking, and ML projects by ${siteConfig.brandName}`}
         />
       </Head>
       <TransitionEffect />

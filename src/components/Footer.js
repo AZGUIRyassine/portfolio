@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Layout from "./Layout";
-import { GithubIcon } from "./Icons";
+import { GithubIcon, LinkArrow } from "./Icons";
 import { siteConfig } from "@/data/portfolio";
 
 const Footer = () => {
@@ -106,6 +106,25 @@ const Footer = () => {
               <GithubIcon className="w-5" />
               <span>github.com/AZGUIRyassine</span>
             </a>
+
+            <div className="flex flex-col gap-1 pt-1">
+              <span className="text-xs font-semibold uppercase tracking-wide text-dark/70 dark:text-light/70">
+                CVs
+              </span>
+              {siteConfig.resumes.map((resume) => (
+                <a
+                  key={resume.url}
+                  href={resume.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download={resume.fileName}
+                  className="inline-flex items-center gap-1.5 w-fit underline underline-offset-2 hover:text-primary dark:hover:text-primaryDark"
+                >
+                  <span>{resume.label}</span>
+                  <LinkArrow className="w-3.5" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-col items-end lg:items-start gap-3">

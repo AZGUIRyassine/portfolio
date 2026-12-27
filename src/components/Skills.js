@@ -27,7 +27,7 @@ const Skills = () => {
           className="flex items-center justify-center rounded-full font-semibold bg-dark text-light p-8 shadow-dark cursor-pointer dark:text-dark dark:bg-light lg:p-6 md:p-4 xs:text-xs xs:p-2"
           whileHover={{ scale: 1.05 }}
         >
-          SecOps
+          Telecom &amp; SecOps
         </motion.div>
 
         {siteConfig.orbitalSkills.map((skill) => (

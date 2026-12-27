@@ -42,15 +42,22 @@ export default function Home() {
                 {siteConfig.home.subtitle}
               </p>
               <div className="flex items-center flex-wrap gap-4 self-start mt-2 lg:self-center lg:justify-center">
-                <a
-                  href={siteConfig.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center bg-dark text-light p-2.5 px-6 rounded-lg text-lg font-semibold hover:bg-light hover:text-dark border-2 border-solid border-transparent hover:border-dark dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light hover:dark:border-light md:p-2 md:px-4 md:text-base"
-                  download={siteConfig.resumeFileName}
-                >
-                  Resume <LinkArrow className="w-6 ml-1" />
-                </a>
+                {siteConfig.resumes.map((resume, index) => (
+                  <a
+                    key={resume.url}
+                    href={resume.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download={resume.fileName}
+                    className={`flex items-center p-2.5 px-6 rounded-lg text-lg font-semibold border-2 border-solid transition md:p-2 md:px-4 md:text-base ${
+                      index === 0
+                        ? "bg-dark text-light border-transparent hover:bg-light hover:text-dark hover:border-dark dark:bg-light dark:text-dark dark:hover:bg-dark dark:hover:text-light dark:hover:border-light"
+                        : "bg-transparent text-dark border-dark hover:bg-dark hover:text-light dark:text-light dark:border-light dark:hover:bg-light dark:hover:text-dark"
+                    }`}
+                  >
+                    {resume.label} <LinkArrow className="w-6 ml-1" />
+                  </a>
+                ))}
                 <Link
                   href="#contact"
                   className="text-lg font-medium capitalize text-dark underline dark:text-light md:text-base"
